@@ -1,10 +1,9 @@
 import FadeIn from '@/components/ui/FadeIn'
 
 const skillCategories = [
-  { label: 'Languages',  items: ['TypeScript', 'JavaScript', 'Java', 'HTML/CSS', 'Haskell'] },
-  { label: 'Frameworks', items: ['React', 'Next.js', 'Node.js', 'Express', 'Tailwind CSS'] },
-  { label: 'Tools',      items: ['Git', 'Supabase', 'PostgreSQL', 'Vercel', 'VS Code'] },
-  { label: 'Product',    items: ['Claude API', 'Figma', 'Agile/Scrum'] },
+  { label: 'Languages', items: ['Python', 'Java', 'HTML/CSS', 'Haskell'] },
+  { label: 'Tools',     items: ['Git', 'Supabase', 'PostgreSQL', 'Vercel', 'VS Code'] },
+  { label: 'Product',   items: ['Claude API', 'Figma'] },
 ]
 
 export default function Skills() {
