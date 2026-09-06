@@ -12,13 +12,14 @@ export default function About() {
             Building things people actually use.
           </h2>
           <p className="text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed mb-4">
-            I&apos;m a first-year Computer Science with Software Development student at the
-            University of Liverpool, heading into my second year. Since day one I&apos;ve been
-            shipping production software used by real people — not just coursework.
+            I am currently pursuing a Bachelor of Science in Computer Science with Software
+            Development and a year in industry at the University of Liverpool, where I am
+            learning the fundamentals of programming, data structures, algorithms, and software
+            engineering.
           </p>
           <p className="text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed">
-            Outside of studying, I&apos;m President of Gig Society and have collaborated on AI
-            research workshops at the university. I believe the best way to learn is to build.
+            I am passionate about technology and its applications in various fields, and I am
+            eager to apply my skills and knowledge to real world problems.
           </p>
         </FadeIn>
 
