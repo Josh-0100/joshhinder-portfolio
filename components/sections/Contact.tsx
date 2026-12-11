@@ -1,42 +1,52 @@
-import FadeIn from '@/components/ui/FadeIn'
-
 export default function Contact() {
   return (
-    <footer id="contact" className="py-32 px-6">
-      <div className="max-w-6xl mx-auto">
-        <FadeIn>
-          <p className="text-sm font-medium text-cyan-500 uppercase tracking-widest mb-4">
-            Contact
-          </p>
-          <h2 className="text-4xl font-bold tracking-tight mb-4">Get in touch.</h2>
-          <p className="text-lg text-neutral-600 dark:text-neutral-400 mb-12 max-w-lg">
-            Whether you want to discuss a project, an opportunity, or just say hello — my inbox is
-            open.
-          </p>
-        </FadeIn>
+    <footer id="contact" className="px-6 pt-20 pb-12 border-t border-line scroll-mt-16">
+      <div className="max-w-5xl mx-auto">
+        <h2 className="font-display font-extrabold tracking-[-0.03em] leading-none text-[clamp(1.9rem,5vw,3.5rem)] max-w-[16ch]">
+          Give me a problem to take off your plate.
+        </h2>
+        <p className="mt-5 text-lg leading-relaxed max-w-[60ch]">
+          I&apos;m looking for a summer 2027 internship or a 12-month placement from September
+          2027. I can work in Liverpool, Manchester or London, or remotely.
+        </p>
 
-        <FadeIn delay={0.1}>
-          <div className="flex flex-col gap-4 mb-24">
+        <dl className="mt-9 grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 gap-y-3 max-w-xl mb-20">
+          <dt className="font-mono text-[13px] text-muted pt-1">Email</dt>
+          <dd>
             <a
               href="mailto:Joshhinder@icloud.com"
-              className="text-xl font-medium hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors"
+              className="font-medium hover:text-accent transition-colors break-all"
             >
               Joshhinder@icloud.com
             </a>
+          </dd>
+          <dt className="font-mono text-[13px] text-muted pt-1">LinkedIn</dt>
+          <dd>
             <a
               href="https://www.linkedin.com/in/joshua-hinder-bbb6a2349/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xl font-medium hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors"
+              className="font-medium hover:text-accent transition-colors"
             >
-              LinkedIn →
+              joshua-hinder
             </a>
-          </div>
-        </FadeIn>
+          </dd>
+          <dt className="font-mono text-[13px] text-muted pt-1">GitHub</dt>
+          <dd>
+            <a
+              href="https://github.com/Josh-0100"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium hover:text-accent transition-colors"
+            >
+              Josh-0100
+            </a>
+          </dd>
+        </dl>
 
-        <div className="border-t border-neutral-200 dark:border-neutral-800 pt-8 flex flex-col md:flex-row justify-between items-start gap-6 text-sm text-neutral-400 dark:text-neutral-500">
+        <div className="border-t border-line pt-8 flex flex-col md:flex-row justify-between items-start gap-6 text-sm text-muted">
           <p>© 2026 Joshua Hinder. All rights reserved.</p>
-          <address className="not-italic text-right">
+          <address className="not-italic md:text-right">
             Joshua Hinder
             <br />
             124 City Road
