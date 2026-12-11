@@ -1,13 +1,13 @@
 export const metadata = {
   title: 'Geniva — Joshua Hinder',
-  description: 'How I built a verified social platform for university societies.',
+  description: 'How I took an app for university societies from an idea to the App Store.',
 }
 
 # Geniva
 
-A verified social platform for university societies at the University of Liverpool —
-replacing fragmented WhatsApp groups, Facebook pages, and email chains with a single
-purpose-built app.
+One free mobile app for a university society's events and group chat. It replaces
+fragmented WhatsApp groups, Facebook pages, and email chains. My own music society, Gig
+Society, was the pilot.
 
 ## The Problem
 
@@ -17,18 +17,44 @@ to discover what was happening on campus.
 
 ## What I Built
 
-Geniva gives every society a verified home: group messaging, event lifecycle management
-(including a live pub crawl feature with real-time check-ins), committee dashboards with
-analytics, and an admin layer for university oversight.
+A mobile app where societies create free events and run their group chats, with a
+moderation pipeline behind the chat. I am the founder and sole operator.
 
 ## Tech Stack
 
-- **Frontend:** Next.js 15 (App Router), TypeScript, Tailwind CSS
-- **Backend:** Node.js + Express API, Supabase (PostgreSQL + Realtime + Auth)
-- **Infrastructure:** Vercel, web-push notifications (VAPID keys)
-- **Real-time:** Supabase Realtime channels for live pub crawl updates
+- **App:** React Native with Expo
+- **Backend:** Node.js + Express API on Vercel, Supabase (PostgreSQL + Realtime + Auth)
+- **Security:** row-level security policies across a schema of about 29 tables
+- **Removed before launch:** ticket payments with Stripe Connect and Apple Pay
+
+## The Hard Parts
+
+- **Keeping each society's data separate.** Every society shares one database, so access
+  is enforced in the database itself with row-level security.
+- **Group chat that stays moderated.** Realtime events act as a doorbell: they tell the app
+  something changed, and the app then fetches through the API, where a moderation pipeline
+  built for Online Safety Act duties sits.
+- **Sessions that survive a real phone.** A chunking adapter keeps login sessions inside
+  the device's secure storage limits, and one central request wrapper recovers when a
+  request fails or a session expires.
+- **Cutting a feature I had already built.** I built ticket payments, then removed them to
+  keep Geniva free and simple so the core features were reliable at launch.
+- **Doing the unglamorous work.** A UK GDPR privacy policy and terms of service, ICO
+  registration, and Online Safety Act documentation, all completed before launch.
+
+## Ship Log
+
+- **2025:** started as a web app built with Next.js and Supabase
+- **2025 to 2026:** rebuilt as a mobile app with React Native and Expo
+- **9 Sep 2026:** build 18 submitted to the App Store
+- **17 Sep 2026:** rejected by App Review on three guidelines: notification consent
+  (4.5.4), login required too early (5.1.1) and age rating (2.3.6)
+- **Sep 2026:** reworked and resubmitted
+- **Oct 2026:** approved and live
 
 ## What I Learned
+
+From the earlier web version:
 
 - Designing for multiple user roles (student, committee member, admin) in a single app
   requires clear permission boundaries from day one
@@ -41,10 +67,10 @@ analytics, and an admin layer for university oversight.
 
 ## Status
 
-Currently in active development with a Freshers Fair launch target. All major pages
-(societies, events, messages, profiles, admin dashboard, committee tools) are wired to
-real APIs.
+Live on the App Store since October 2026, with 50+ active users across 5+ societies. I
+have paused active development. It did its job as the place I learned to take a product
+all the way to launch.
 
 ---
 
-*Last updated: May 2026*
+*Last updated: December 2026*

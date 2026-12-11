@@ -1,5 +1,3 @@
-import FadeIn from '@/components/ui/FadeIn'
-
 const experiences = [
   {
     role: 'Team Member',
@@ -19,34 +17,30 @@ const experiences = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-32 px-6 bg-neutral-50 dark:bg-neutral-900/30">
-      <div className="max-w-6xl mx-auto">
-        <FadeIn>
-          <p className="text-sm font-medium text-cyan-500 uppercase tracking-widest mb-4">
-            Experience
-          </p>
-          <h2 className="text-4xl font-bold tracking-tight mb-16">Work history.</h2>
-        </FadeIn>
+    <section id="experience" className="px-6 py-20 border-t border-line scroll-mt-16">
+      <div className="max-w-5xl mx-auto">
+        <h2 className="font-display font-extrabold tracking-[-0.025em] text-3xl md:text-4xl mb-8">
+          Work history
+        </h2>
 
-        <div className="relative max-w-2xl">
-          <div className="absolute left-0 top-2 bottom-2 w-px bg-neutral-200 dark:bg-neutral-800" />
-          <div className="space-y-12 pl-10">
-            {experiences.map((exp, i) => (
-              <FadeIn key={exp.company} delay={i * 0.1}>
-                <div className="relative">
-                  <div className="absolute -left-[2.6rem] top-1.5 w-3 h-3 rounded-full bg-cyan-500 ring-4 ring-white dark:ring-neutral-950" />
-                  <p className="text-sm text-neutral-400 dark:text-neutral-500 mb-1">{exp.period}</p>
-                  <h3 className="text-lg font-semibold">
-                    {exp.role} — {exp.company}
-                  </h3>
-                  <p className="text-neutral-600 dark:text-neutral-400 mt-2 text-sm leading-relaxed">
-                    {exp.description}
-                  </p>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
+        <ol className="border border-line rounded-xl bg-surface px-6 py-3 max-w-3xl">
+          {experiences.map((exp) => (
+            <li
+              key={exp.company}
+              className="grid sm:grid-cols-[9rem_minmax(0,1fr)] gap-x-4 gap-y-1 py-3"
+            >
+              <span className="font-mono text-[13px] text-muted tabular-nums pt-0.5">
+                {exp.period}
+              </span>
+              <div>
+                <h3 className="font-semibold">
+                  {exp.role}, {exp.company}
+                </h3>
+                <p className="text-muted text-[15px] leading-relaxed mt-1">{exp.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )

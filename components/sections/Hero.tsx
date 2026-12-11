@@ -1,52 +1,56 @@
-'use client'
-
-import { motion } from 'framer-motion'
+const facts = [
+  { value: '1', label: 'app live on the App Store' },
+  { value: '50+', label: 'active users on Geniva' },
+  { value: '5+', label: 'university societies using it' },
+  { value: '1', label: 'CRM built for a university team' },
+]
 
 export default function Hero() {
   return (
-    <section id="hero" className="min-h-screen flex items-center justify-center px-6 pt-16">
-      <div className="max-w-4xl w-full mx-auto py-32 flex flex-col items-center text-center">
-        <motion.div
-          className="flex flex-col items-center"
-          initial={{ opacity: 0, y: 32 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94] }}
-        >
-          <div className="mb-12 w-20 h-20 rounded-2xl bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center">
-            <span className="text-2xl font-bold tracking-tighter">JH</span>
-          </div>
+    <section id="hero" className="px-6 pt-32 pb-20">
+      <div className="max-w-5xl mx-auto">
+        <div className="font-mono text-[13px] text-muted flex flex-wrap gap-x-4 gap-y-1 mb-6">
+          <span>Computer Science with Software Development, University of Liverpool</span>
+          <span>
+            <span className="text-ok font-medium">Open to:</span> summer 2027 internship, or a
+            12-month placement from September 2027
+          </span>
+        </div>
 
-          <h1 className="text-6xl md:text-8xl font-bold tracking-tight leading-none mb-4">
-            Joshua
-            <br />
-            <span className="relative inline-block">
-              Hinder
-              <span className="absolute -bottom-2 left-0 right-0 h-1 bg-cyan-500 rounded-full" />
-            </span>
-          </h1>
+        <h1 className="font-display font-extrabold tracking-[-0.035em] leading-[0.98] text-[clamp(2.5rem,7.2vw,5.25rem)] max-w-[13ch]">
+          I build software and get it <span className="text-accent">into people&apos;s hands.</span>
+        </h1>
 
-          <p className="text-lg md:text-xl text-neutral-500 dark:text-neutral-400 mt-8 mb-2">
-            Computer Science with Software Development
-          </p>
-          <p className="text-base text-cyan-500 font-medium mb-12">
-            University of Liverpool
-          </p>
+        <p className="mt-7 text-lg md:text-xl leading-relaxed max-w-[56ch]">
+          I&apos;m a second-year student. I took an app from an idea to the App Store, and I built
+          a CRM for a team at my university.
+        </p>
 
-          <div className="flex flex-wrap gap-4 justify-center">
-            <a
-              href="#projects"
-              className="px-7 py-3.5 bg-cyan-500 hover:bg-cyan-400 text-white font-medium rounded-full transition-colors text-sm"
-            >
-              View Projects
-            </a>
-            <a
-              href="#contact"
-              className="px-7 py-3.5 border border-neutral-300 dark:border-neutral-700 hover:border-cyan-500 dark:hover:border-cyan-400 font-medium rounded-full transition-colors text-sm"
-            >
-              Get in Touch
-            </a>
-          </div>
-        </motion.div>
+        <div className="mt-9 flex flex-wrap gap-3">
+          <a
+            href="#geniva"
+            className="px-6 py-3 bg-accent text-bg font-medium rounded-full text-sm hover:opacity-90 transition-opacity"
+          >
+            See the work
+          </a>
+          <a
+            href="#contact"
+            className="px-6 py-3 border border-line hover:border-accent font-medium rounded-full text-sm transition-colors"
+          >
+            Get in touch
+          </a>
+        </div>
+
+        <ul className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-px bg-line border border-line rounded-xl overflow-hidden">
+          {facts.map((f) => (
+            <li key={f.label} className="bg-surface px-5 py-4">
+              <span className="block font-display font-bold text-3xl leading-tight tabular-nums">
+                {f.value}
+              </span>
+              <span className="block text-muted text-sm leading-snug mt-1">{f.label}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

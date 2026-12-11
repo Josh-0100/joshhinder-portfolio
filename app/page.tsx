@@ -1,9 +1,10 @@
 import Nav from '@/components/ui/Nav'
 import Hero from '@/components/sections/Hero'
-import About from '@/components/sections/About'
-import Coursework from '@/components/sections/Coursework'
-import Projects from '@/components/sections/Projects'
-import Skills from '@/components/sections/Skills'
+import Geniva from '@/components/sections/Geniva'
+import Crm from '@/components/sections/Crm'
+import OtherWork from '@/components/sections/OtherWork'
+import HowIBuild from '@/components/sections/HowIBuild'
+import Toolkit from '@/components/sections/Toolkit'
 import Experience from '@/components/sections/Experience'
 import Contact from '@/components/sections/Contact'
 
@@ -13,10 +14,11 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <About />
-        <Coursework />
-        <Projects />
-        <Skills />
+        <Geniva />
+        <Crm />
+        <OtherWork />
+        <HowIBuild />
+        <Toolkit />
         <Experience />
         <Contact />
       </main>

@@ -4,11 +4,11 @@ import { useEffect, useState } from 'react'
 import { useTheme } from 'next-themes'
 
 const links = [
-  { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Geniva', href: '/#geniva' },
+  { label: 'Employer CRM', href: '/#crm' },
+  { label: 'How I build', href: '/#how' },
+  { label: 'Experience', href: '/#experience' },
+  { label: 'Contact', href: '/#contact' },
 ]
 
 export default function Nav() {
@@ -26,22 +26,20 @@ export default function Nav() {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-white/90 dark:bg-neutral-950/90 backdrop-blur-md border-b border-neutral-200/50 dark:border-neutral-800/50'
-          : 'bg-transparent'
+        scrolled ? 'bg-bg/90 backdrop-blur-md border-b border-line' : 'bg-transparent'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        <a href="#hero" className="font-bold text-sm tracking-tighter text-cyan-500">
-          JH
+      <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+        <a href="/#hero" className="font-display font-bold text-lg tracking-tight text-ink">
+          Josh Hinder
         </a>
 
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-7">
           {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="text-sm text-neutral-500 dark:text-neutral-400 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors"
+              className="text-sm text-muted hover:text-accent transition-colors"
             >
               {l.label}
             </a>
@@ -51,7 +49,7 @@ export default function Nav() {
         {mounted && (
           <button
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            className="p-2 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+            className="p-2 rounded-lg text-ink hover:bg-surface transition-colors"
             aria-label="Toggle theme"
           >
             {theme === 'dark' ? (
