@@ -1,49 +1,34 @@
+import ButtonLink from '@/components/ui/ButtonLink'
 import FadeIn from '@/components/ui/FadeIn'
+import Radar from '@/components/ui/Radar'
+import { SectionKicker } from '@/components/ui/SectionHeader'
+import { contact, hero, sections } from '@/content/site'
 
 export default function Contact() {
   return (
-    <footer id="contact" className="py-32 px-6">
-      <div className="max-w-6xl mx-auto">
-        <FadeIn>
-          <p className="text-sm font-medium text-cyan-500 uppercase tracking-widest mb-4">
-            Contact
-          </p>
-          <h2 className="text-4xl font-bold tracking-tight mb-4">Get in touch.</h2>
-          <p className="text-lg text-neutral-600 dark:text-neutral-400 mb-12 max-w-lg">
-            Whether you want to discuss a project, an opportunity, or just say hello — my inbox is
-            open.
-          </p>
-        </FadeIn>
-
-        <FadeIn delay={0.1}>
-          <div className="flex flex-col gap-4 mb-24">
-            <a
-              href="mailto:Joshhinder@icloud.com"
-              className="text-xl font-medium hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors"
-            >
-              Joshhinder@icloud.com
-            </a>
-            <a
-              href="https://www.linkedin.com/in/joshua-hinder-bbb6a2349/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xl font-medium hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors"
-            >
-              LinkedIn →
-            </a>
+    <footer id="contact" className="border-t border-neutral-200 dark:border-neutral-800">
+      <div className="mx-auto max-w-6xl px-6 pt-20 md:pt-28">
+        <FadeIn className="relative isolate overflow-clip rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-6 py-12 md:px-12 md:py-16">
+          <Radar />
+          <SectionKicker id="contact" />
+          <h2 className="mt-4 text-4xl md:text-6xl font-bold tracking-tight">{sections.contact.title}</h2>
+          <p className="mt-5 max-w-md text-lg text-neutral-600 dark:text-neutral-400">{contact.lead}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            {contact.buttons.map((button) => (
+              <ButtonLink key={button.href} button={button} />
+            ))}
           </div>
+          <p className="mt-6 text-sm text-neutral-500 dark:text-neutral-400">{contact.location}</p>
         </FadeIn>
+      </div>
 
-        <div className="border-t border-neutral-200 dark:border-neutral-800 pt-8 flex flex-col md:flex-row justify-between items-start gap-6 text-sm text-neutral-400 dark:text-neutral-500">
-          <p>© 2026 Joshua Hinder. All rights reserved.</p>
-          <address className="not-italic text-right">
-            Joshua Hinder
-            <br />
-            124 City Road
-            <br />
-            London, EC1V 2NX
-          </address>
-        </div>
+      <div className="mx-auto mt-16 flex max-w-6xl items-center justify-between gap-4 border-t border-neutral-200 dark:border-neutral-800 px-6 py-8">
+        <p className="kicker text-[11px] text-neutral-600 dark:text-neutral-400">
+          © 2026 {hero.name} <span aria-hidden>/</span> Portfolio
+        </p>
+        <a href="#hero" className="kicker text-[11px] text-neutral-600 dark:text-neutral-300 hover:text-cyan-700 dark:hover:text-cyan-400">
+          Back to top <span aria-hidden>↑</span>
+        </a>
       </div>
     </footer>
   )

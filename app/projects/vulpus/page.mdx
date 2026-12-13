@@ -1,0 +1,36 @@
+import Figure from '@/components/ui/Figure'
+import { vulpusShots } from '@/content/projects'
+
+export const metadata = {
+  title: 'Vulpus',
+  description: 'A careers platform that universities run as their own. Built with Ethan Baxter.',
+}
+
+# Vulpus
+
+A careers platform that universities run as their own, in place of one-size-fits-all job boards. Ethan Baxter started Vulpus and built the careers team's CRM. I built the student, careers-team and employer sides shown below.
+
+**Where it is.** A working prototype. Everything in these screenshots is sample data: the students, employers and figures are examples, not real people or results.
+
+<Figure shot={vulpusShots.passport} number={1} />
+
+**The problem.** A CV says little about what a student can actually do, careers teams lose their week to admin, and small local employers get piles of applications they can't sort.
+
+## What I built
+
+1. **Passport onboarding.** Ten short steps instead of a long form. The passport on the right builds as the student answers, so they can see what employers will see. For now it is saved only in the browser, because there are no accounts yet.
+2. **The student side.** A week view, a jobs board that shows each student a top five, and a careers studio that checks a CV for free and uses AI for three things: rewriting a CV line, tailoring a CV to a job, and feedback on interview practice. The AI suggests; the student decides what to keep.
+3. **The careers team dashboard.** Vacancies are checked automatically, so only the roles that need a person reach the team's queue, along with the students who asked for an adviser.
+4. **The employer side.** Posting a role is free. An employer can paste an ad they already have and AI fills in the form for them to check. Shortlists give five students per role, ranked by the evidence on their passports.
+5. **A skills and evidence log** (in review). Students log what they did, Vulpus suggests the skills it shows, and the student picks what goes on their passport.
+
+<Figure shot={vulpusShots.careers} number={2} />
+<Figure shot={vulpusShots.jobs} number={3} />
+<Figure shot={vulpusShots.shortlists} number={4} />
+
+## Two decisions that mattered
+
+1. **Build on what exists.** My first mockups gave Vulpus a new look, and they were rejected for it. I rebuilt them from the real components in the app, so new features felt like the same product.
+2. **AI that suggests, not writes.** Free rule-based checks find the problem; AI is only used for a few specific actions, with a monthly allowance. Students stay the author of their own CV.
+
+**Stack.** Next.js 16 · React 19 · TypeScript · the Claude API for the AI actions · Playwright tests
