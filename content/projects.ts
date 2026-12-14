@@ -117,7 +117,7 @@ export const projects: Project[] = [
     name: 'Verification factory',
     summary:
       "A tool that makes AI coding agents prove a change works before they call it done. It runs a project's checks as stations, cheapest first, shows a live dashboard, and hooks into Claude Code so an agent that tries to finish with a failing check is sent back to fix it. Based on Lauren Tan's talk on trusting coding agents. Not affiliated.",
-    facts: ['Node', 'Open source', '49 tests'],
+    facts: ['Node', 'Open source', '51 tests'],
     links: [
       { label: 'GitHub', href: 'https://github.com/Josh-0100/verification-factory' },
       { label: 'Case study', href: '/projects/verification-factory' },
