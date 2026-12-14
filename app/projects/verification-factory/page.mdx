@@ -1,0 +1,30 @@
+import Figure from '@/components/ui/Figure'
+import { factoryShots } from '@/content/projects'
+
+export const metadata = {
+  title: 'Verification factory',
+  description: 'A tool that makes AI coding agents prove a change works before they call it done.',
+}
+
+# Verification factory
+
+A tool that makes AI coding agents prove a change works before they call it done. It is based on Lauren Tan's talk on trusting coding agents. It is not affiliated with her or with Cursor.
+
+**Why I built it.** I build most of my code by directing AI agents. An agent will happily say a change is finished when nothing has checked it. "The agent said it's done" isn't evidence, so I built something that collects the evidence.
+
+<Figure shot={factoryShots.landed} number={1} />
+
+## How it works
+
+1. **Checks run as stations, cheapest first.** Architecture rules, then lint, types and tests, then checks that drive the real app, then formal checks that explore every case of a model, and finally a sweep for things like comment budgets. A person reviews last, and reads the evidence rather than the raw diff.
+2. **A failure stops the line.** If a station fails, the stations after it don't run and the change goes to the repair dock.
+3. **It plugs into Claude Code.** When the agent tries to finish, the factory runs. If a check fails, the agent is blocked and gets the failing output, with an instruction to fix the cause and not weaken the check. It can send the agent back three times in a row. After that, it lets the agent stop and leaves the failure for me.
+4. **Every correction becomes a rule.** When I correct an agent for the same mistake twice, it becomes a rule with a message telling the agent what to do instead. Each rule has a limit on how many old examples are allowed. A change that goes over the limit fails, and the factory only ever lowers it.
+5. **Evidence, not claims.** Every check saves its output, and screenshots, videos and charts show on the dashboard. A feature map shows which features have a check proving they work, and which have none.
+
+<Figure shot={factoryShots.failed} number={2} />
+<Figure shot={factoryShots.evidence} number={3} />
+
+These screenshots are from a real run of the factory checking its own code. For the failing run I added a test written to fail, then removed it.
+
+**Stack.** Node with no runtime dependencies · 51 tests · open source on [GitHub](https://github.com/Josh-0100/verification-factory)

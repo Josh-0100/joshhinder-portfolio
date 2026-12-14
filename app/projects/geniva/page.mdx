@@ -1,50 +1,34 @@
+import Screenshots from '@/components/ui/Screenshots'
+import { genivaSampleDataNote, genivaScreenshots } from '@/content/projects'
+
 export const metadata = {
-  title: 'Geniva — Joshua Hinder',
-  description: 'How I built a verified social platform for university societies.',
+  title: 'Geniva',
+  description: 'A social app for Liverpool student societies. Live on the App Store since September 2026.',
 }
 
 # Geniva
 
-A verified social platform for university societies at the University of Liverpool —
-replacing fragmented WhatsApp groups, Facebook pages, and email chains with a single
-purpose-built app.
+A social app for Liverpool student societies. Live on the App Store since September 2026.
 
-## The Problem
+<div className="my-10">
+  <Screenshots screenshots={genivaScreenshots} />
+  <p className="mt-3 text-sm text-neutral-600 dark:text-neutral-400">{genivaSampleDataNote}</p>
+</div>
 
-University societies at UoL communicated across a dozen different channels. New members
-missed events. Committee handovers lost institutional knowledge. There was no single place
-to discover what was happening on campus.
+**The problem.** Societies run on a mix of WhatsApp groups, Instagram and email. New members miss events, and when a committee hands over, what it knew goes with it.
 
-## What I Built
+**What it does.** Each society gets a verified home with events and RSVPs, committee channels and tools, posts, and photo "dumps" that are only open for a set time. Students sign up with a university email.
 
-Geniva gives every society a verified home: group messaging, event lifecycle management
-(including a live pub crawl feature with real-time check-ins), committee dashboards with
-analytics, and an admin layer for university oversight.
+**What I built.** I built the iOS app (Expo / React Native), the Node API, the Postgres database and its security rules, an admin panel and the marketing site. I worked with AI coding agents throughout and reviewed and tested every change.
 
-## Tech Stack
+## Three decisions that mattered
 
-- **Frontend:** Next.js 15 (App Router), TypeScript, Tailwind CSS
-- **Backend:** Node.js + Express API, Supabase (PostgreSQL + Realtime + Auth)
-- **Infrastructure:** Vercel, web-push notifications (VAPID keys)
-- **Real-time:** Supabase Realtime channels for live pub crawl updates
+1. **Getting through App Store review.** The first submissions were rejected. Fixing that meant adding guest mode so reviewers could look around without an account, account deletion with no waiting period, and push notifications that are off until you opt in. It took three rounds of review.
+2. **Safety before scale.** An app where students post photos needs moderation from the first day. Every image upload is scanned before it's accepted, text goes through a content filter, users can block and report on every surface, and reports alert an admin. I also worked through the UK Online Safety Act duties that apply to a service this size.
+3. **Responding to a breach at my hosting provider.** When Railway, where the API runs, reported a security incident, I rotated every API key while the app stayed live, then tracked the older keys that still needed revoking.
 
-## What I Learned
+**Outcome.** Live on iOS since 29 September 2026, with an Android build and more than 50 users.
 
-- Designing for multiple user roles (student, committee member, admin) in a single app
-  requires clear permission boundaries from day one
-- Real-time features (Supabase Realtime) are powerful but need careful channel management
-  to avoid stale subscriptions
-- Push notifications on the web require VAPID keys and careful error handling — always
-  wrap in try/catch, the subscription can go stale
-- End-to-end encryption for messages adds meaningful complexity; plan the key exchange
-  model before writing the first line
+**What I'd do differently.** I'd have more conversations with customers and test with more users to get their feedback.
 
-## Status
-
-Currently in active development with a Freshers Fair launch target. All major pages
-(societies, events, messages, profiles, admin dashboard, committee tools) are wired to
-real APIs.
-
----
-
-*Last updated: May 2026*
+**Stack.** Expo / React Native (TypeScript) · Node + Express · Supabase Postgres with row-level security · Railway · Vercel · EAS · AWS Rekognition · Resend
