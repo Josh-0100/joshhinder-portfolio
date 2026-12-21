@@ -1,0 +1,44 @@
+import Figure from '@/components/ui/Figure'
+import { senderCheckShots, senderCheckSampleDataNote } from '@/content/projects'
+
+export const metadata = {
+  title: 'UK sender check',
+  description: 'Checks a prospect list against Companies House before cold email, for UK PECR screening.',
+}
+
+# UK sender check
+
+A tool that checks a list of prospects against Companies House before anyone sends a cold email.
+
+**Why.** Under UK PECR, limited companies can be cold emailed, but sole traders and some partnerships count as individuals and need consent first. From a name and an email address you often can't tell which one you're dealing with, so the tool checks the public register.
+
+<Figure shot={senderCheckShots.results} number={1} />
+<p className="mt-3 text-sm text-neutral-600 dark:text-neutral-400">{senderCheckSampleDataNote}</p>
+
+## How it decides
+
+Each prospect gets one of three labels. When the tool is unsure, it picks the safer one, and "not found" never becomes "OK".
+
+- **OK to email:** an active Ltd, LLP or PLC whose name and email domain both match.
+- **Review:** something was found, but a person should check it. For example, several similar names, an unusual company type, a Gmail address, or a registered postcode that doesn't match.
+- **Needs consent:** no matching active company, so it could be a sole trader or partnership.
+
+It searches the register by name, drops dissolved companies, and keeps names that match at least 80% (ignoring "Ltd", "&" and punctuation). If several match, the postcode picks one. Then it checks the company type, the email domain and the postcode.
+
+## Built to be shared safely
+
+- **The key stays on the server.** The Companies House key is only read by the server, and is never sent to the browser.
+- **Only people I send the link to can use it.** Checks need an access code, so strangers can't spend my key.
+- **It's polite to Companies House.** Every lookup waits in one queue, at least 600 ms apart, with a limit of 25 prospects per check.
+
+<Figure shot={senderCheckShots.accessCode} number={2} />
+
+## What it gets wrong
+
+I ran it against real prospects and wrote down where it falls short.
+
+- **The registered address is often not the trading address.** Companies House holds the registered office, which is often an accountant's or a head office. A Manchester company registered in London goes to Review.
+- **The trading name isn't always the registered name.** A bakery trading under a shorter name than its limited company fell below the 80% bar and came out as Needs consent. That's the safe label, but for the wrong reason.
+- **"Not found" doesn't prove someone is a sole trader.** It's a screening aid, not legal advice, and UK GDPR still applies to named people at limited companies.
+
+**Stack.** Next.js and Node, with no packages beyond Next.js. The command line tool and the web app share one library. 24 tests, run on every push.

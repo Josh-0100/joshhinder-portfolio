@@ -8,7 +8,7 @@ export default function Projects() {
   return (
     <Section id="work">
       <SectionHeader id="work" />
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-5 md:grid-cols-2">
         {projects.map((project, i) => (
           <FadeIn key={project.slug}>
             <ProjectCard project={project} index={i} />
