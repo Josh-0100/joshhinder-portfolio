@@ -159,3 +159,5 @@ export const projects: Project[] = [
     sampleDataNote: senderCheckSampleDataNote,
   },
 ]
+
+export const featuredProjects = projects.slice(0, 3)
