@@ -7,7 +7,7 @@ export const sections = {
     nav: 'Work',
     kicker: 'Portfolio',
     title: 'Selected work',
-    intro: 'Three things I built, from a live App Store app to the tooling I use to build it.',
+    intro: 'Four things I built, from a live App Store app to the tooling I use to build it.',
   },
   'how-i-work': { nav: 'How I work', kicker: 'Approach', title: 'Agents write the code. I own what ships.' },
   skills: {

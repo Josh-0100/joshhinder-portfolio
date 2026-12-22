@@ -12,7 +12,7 @@ function ProjectMedia({ project }: { project: Project }) {
         src={cover.src}
         alt={cover.alt}
         placeholder="blur"
-        sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
+        sizes="(min-width: 1152px) 552px, (min-width: 768px) 50vw, 100vw"
         className="h-full w-full object-cover object-left-top"
       />
     )
@@ -26,7 +26,7 @@ function ProjectMedia({ project }: { project: Project }) {
             src={shot.src}
             alt={shot.alt}
             placeholder="blur"
-            sizes="(min-width: 768px) 110px, 28vw"
+            sizes="(min-width: 1152px) 166px, (min-width: 768px) 15vw, 28vw"
             className="w-[30%] h-auto rounded-xl border border-neutral-700"
           />
         ))}

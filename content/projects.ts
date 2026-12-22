@@ -9,6 +9,9 @@ import passportOnboarding from '@/public/vulpus/passport-onboarding.png'
 import careersDashboard from '@/public/vulpus/careers-dashboard.png'
 import jobsBoard from '@/public/vulpus/jobs-board.png'
 import employerShortlists from '@/public/vulpus/employer-shortlists.png'
+import senderCheckCover from '@/public/uk-sender-check/cover.png'
+import senderCheckResults from '@/public/uk-sender-check/results.png'
+import senderCheckAccessCode from '@/public/uk-sender-check/access-code.png'
 
 export type Placeholder = `[${string}]`
 
@@ -79,6 +82,26 @@ export const factoryShots = {
   },
 } satisfies Record<string, Screenshot>
 
+export const senderCheckSampleDataNote =
+  'The results shown come from a stand-in for Companies House used in testing, not live register data.'
+
+export const senderCheckShots = {
+  cover: {
+    src: senderCheckCover,
+    alt: 'UK sender check results: one prospect OK to email, one to review, one that needs consent',
+  },
+  results: {
+    src: senderCheckResults,
+    alt: 'UK sender check page with three prospects pasted in and a results table giving each a verdict, a reason and the matched company',
+    caption: 'Paste a list, press Check, and each prospect gets a verdict, the reason, and the company it matched.',
+  },
+  accessCode: {
+    src: senderCheckAccessCode,
+    alt: 'UK sender check refusing to run without an access code',
+    caption: 'Without the access code, the server refuses to run checks.',
+  },
+} satisfies Record<string, Screenshot>
+
 export const projects: Project[] = [
   {
     slug: 'geniva',
@@ -123,5 +146,16 @@ export const projects: Project[] = [
       { label: 'Case study', href: '/projects/verification-factory' },
     ],
     cover: factoryShots.landed,
+  },
+  {
+    slug: 'uk-sender-check',
+    category: 'Compliance tool',
+    name: 'UK sender check',
+    summary:
+      'Checks a prospect list against Companies House before cold email. Under UK PECR rules, sole traders and some partnerships count as individuals and need consent first, so each prospect is labelled OK to email, Review or Needs consent.',
+    facts: ['Next.js, Node', 'Companies House API', '24 tests'],
+    links: [{ label: 'Case study', href: '/projects/uk-sender-check' }],
+    cover: senderCheckShots.cover,
+    sampleDataNote: senderCheckSampleDataNote,
   },
 ]
