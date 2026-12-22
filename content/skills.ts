@@ -17,5 +17,5 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   { label: 'Coursework', items: ['Python', 'Java', 'Haskell'] },
-  { label: 'How I work', items: ['Claude Code and agent workflows', 'Figma', 'Git / GitHub PRs'] },
+  { label: 'Tools', items: ['Claude Code and agent workflows', 'Figma', 'Git / GitHub PRs'] },
 ]

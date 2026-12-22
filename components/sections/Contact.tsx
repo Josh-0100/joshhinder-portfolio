@@ -12,13 +12,11 @@ export default function Contact() {
           <Radar />
           <SectionKicker id="contact" />
           <h2 className="mt-4 text-4xl md:text-6xl font-bold tracking-tight">{sections.contact.title}</h2>
-          <p className="mt-5 max-w-md text-lg text-neutral-600 dark:text-neutral-400">{contact.lead}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             {contact.buttons.map((button) => (
               <ButtonLink key={button.href} button={button} />
             ))}
           </div>
-          <p className="mt-6 text-sm text-neutral-500 dark:text-neutral-400">{contact.location}</p>
         </FadeIn>
       </div>
 
