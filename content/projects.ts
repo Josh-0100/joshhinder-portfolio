@@ -111,7 +111,6 @@ export const projects: Project[] = [
       'A social app for Liverpool student societies: events, committee tools, channels and photo dumps. Live on iOS since September 2026, with an Android build at geniva.co.uk/android.',
     facts: [
       'Live on the App Store',
-      '239 merged pull requests across 4 repos',
       'Expo / React Native, Node, Postgres',
     ],
     links: [
@@ -129,7 +128,7 @@ export const projects: Project[] = [
     credit: 'with Ethan Baxter',
     summary:
       'A careers platform that universities run as their own, in place of one-size-fits-all job boards. I built the student onboarding "passport", the student, careers-team and employer dashboards, and a skills-and-evidence log. Careers teams also get a CRM, which Ethan built.',
-    facts: ['Next.js 16', '2 merged PRs, 3 in review', 'Co-built with Ethan Baxter'],
+    facts: ['Next.js 16', 'Co-built with Ethan Baxter'],
     links: [{ label: 'Case study', href: '/projects/vulpus' }],
     cover: vulpusShots.passport,
     sampleDataNote: 'The screenshot shows sample data.',
@@ -159,3 +158,5 @@ export const projects: Project[] = [
     sampleDataNote: senderCheckSampleDataNote,
   },
 ]
+
+export const featuredProjects = projects.slice(0, 3)
