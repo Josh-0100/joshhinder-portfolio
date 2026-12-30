@@ -127,7 +127,7 @@ export const projects: Project[] = [
     name: 'Vulpus',
     credit: 'with Ethan Baxter',
     summary:
-      'A careers platform that universities run as their own, in place of one-size-fits-all job boards. I built the student onboarding "passport", the student, careers-team and employer dashboards, and a skills-and-evidence log. Careers teams also get a CRM, which Ethan built.',
+      'A careers platform that universities run as their own, in place of one-size-fits-all job boards. Ethan Baxter and I developed it together, along with the CRM for careers teams. I built the student onboarding "passport", the student, careers-team and employer dashboards, and a skills-and-evidence log.',
     facts: ['Next.js 16', 'Co-built with Ethan Baxter'],
     links: [{ label: 'Case study', href: '/projects/vulpus' }],
     cover: vulpusShots.passport,
